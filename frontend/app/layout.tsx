@@ -5,6 +5,7 @@ import { AuthProvider } from "@/context/AuthContext";
 import ChatbotWrapper from "@/components/ui/ChatbotWrapper";
 
 export const metadata = {
+  metadataBase: new URL("https://sachin.page"),
   title: "Sachin Rathod | Fullstack Developer",
   description: "Portfolio of Sachin Rathod — Fullstack Developer building pixel-perfect, high-performance web apps with React, Node.js & more.",
   keywords: "Fullstack Developer, Next.js, Node.js, MySQL, React, JavaScript, Portfolio, Sachin Rathod",
@@ -13,7 +14,7 @@ export const metadata = {
     description: "Building digital experiences that blend innovation with pixel-perfect design.",
     type: "website",
     locale: "en_US",
-    url: "https://yourportfolio.com",
+    url: "https://sachin.page/",
     siteName: "Sachin Rathod Portfolio",
   },
 };

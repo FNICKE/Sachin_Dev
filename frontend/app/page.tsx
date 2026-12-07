@@ -7,6 +7,9 @@ import { ArrowRight, Sparkles, Rocket, Code2, Zap, Star, TrendingUp } from 'luci
 export const metadata = {
   title: 'Sachin Rathod | Fullstack Developer',
   description: 'Portfolio of Sachin Rathod — Fullstack Developer crafting high-performance, pixel-perfect web applications.',
+  alternates: {
+    canonical: '/',
+  },
 };
 
 const statItems = [
