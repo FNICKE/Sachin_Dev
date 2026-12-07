@@ -12,6 +12,21 @@ export const getImageUrl = (url) => {
   return url;
 };
 
+// Normalises any image URL stored by the backend so it loads on the public site:
+// relative "/uploads/..." paths, URLs saved while developing on localhost, and
+// plain http:// URLs (which browsers block on an https page).
+export const resolveImage = (url) => {
+  if (!url || typeof url !== 'string') return '';
+  const value = url.trim();
+  if (!value || value === 'null' || value === 'undefined') return '';
+  if (value.startsWith('data:')) return value;
+  if (value.startsWith('/')) return `${BASE_URL}${value}`;
+  const local = value.match(/^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(\/.*)$/);
+  if (local) return `${BASE_URL}${local[1]}`;
+  if (value.startsWith('http://')) return `https://${value.slice(7)}`;
+  return value;
+};
+
 const getAuthHeaders = () => {
   const token = typeof window !== 'undefined' ? localStorage.getItem('admin_token') : null;
   const headers = {
