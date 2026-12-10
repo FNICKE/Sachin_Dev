@@ -70,7 +70,7 @@ export default function Footer() {
           <ul className="space-y-1.5">
             {SITE.socials.map((s) => (
               <li key={s.href}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="link-line">
+                <a href={s.href} target="_blank" rel="me noopener noreferrer" className="link-line">
                   {s.label} ↗
                 </a>
               </li>
@@ -106,7 +106,7 @@ export default function Footer() {
 
       <div className="container-site label-mono flex flex-wrap items-center justify-between gap-4 pb-6 text-dim">
         <span>
-          © {new Date().getFullYear()} {SITE.name} ·{" "}
+          © {new Date().getFullYear()} {SITE.name} — {SITE.headline}, {SITE.location.split(",")[0]} ·{" "}
           <Link href="/privacy" className="link-line">
             Privacy
           </Link>

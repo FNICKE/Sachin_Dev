@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Web Development Blog & Tutorials",
   description:
-    "Practical web development tutorials and notes from real projects — React, Next.js, Node.js, MySQL, Git, Docker and more, by freelance developer Sachin Rathod.",
+    "Practical web development tutorials and notes from real projects — React, Next.js, Node.js, MySQL, Git, Docker and more, by full stack developer Sachin Rathod.",
   path: "/blog",
 });
 
@@ -39,6 +39,7 @@ export default async function BlogPage() {
       />
       <PageHeader
         label="Blog"
+        kicker="Web development blog"
         title="Notes &"
         italic="writing"
         count={posts.length}

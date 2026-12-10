@@ -6,22 +6,40 @@ import ParallaxMedia from "@/components/site/ParallaxMedia";
 import Timeline from "@/components/site/Timeline";
 import Magnetic from "@/components/site/Magnetic";
 import { Reveal, RevealText } from "@/components/site/Reveal";
-import { getResumeUrl } from "@/lib/content";
-import { INTERESTS, PRINCIPLES, QUOTE, SITE, STORY, TIMELINE } from "@/lib/site";
+import Faq from "@/components/site/Faq";
+import { getProjects, getResumeUrl } from "@/lib/content";
+import { ABOUT_FAQS } from "@/lib/faq";
+import { INTERESTS, PRINCIPLES, QUOTE, SITE, STARTED_BUILDING, STORY, TIMELINE } from "@/lib/site";
 import JsonLd from "@/components/site/JsonLd";
-import { SCHEMA_IDS, absoluteUrl, breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { SCHEMA_IDS, absoluteUrl, breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: `About ${SITE.name} — Freelance Fullstack Developer, Mumbai`,
+  title: `About ${SITE.name} — ${SITE.headline}`,
   absoluteTitle: true,
   description:
-    "Meet Sachin Rathod — a Computer Engineer and freelance fullstack developer in Mumbai who builds websites, web apps and Flutter mobile apps for businesses.",
+    "Meet Sachin Rathod — a full stack developer and software engineer in Mumbai with a B.E. in Computer Engineering, building websites, web apps and Flutter apps.",
   path: "/about",
   type: "profile",
 });
 
 export default async function AboutPage() {
-  const resume = await getResumeUrl();
+  const [resume, projects] = await Promise.all([getResumeUrl(), getProjects({ soft: true })]);
+
+  // Short, factual summary — the kind of list search engines and AI assistants quote directly.
+  const facts = [
+    { label: "Name", value: SITE.name },
+    { label: "Role", value: SITE.headline },
+    { label: "Based in", value: `${SITE.location} — works remotely with clients anywhere` },
+    { label: "Education", value: SITE.education },
+    {
+      label: "Experience",
+      value: `Building for the web since ${STARTED_BUILDING}, freelancing since 2024${
+        projects.length ? ` · ${projects.length} projects shipped` : ""
+      }`,
+    },
+    { label: "Core stack", value: "Next.js, React, Node.js, Express.js, MySQL, Flutter" },
+    { label: "Availability", value: SITE.availability },
+  ];
 
   return (
     <>
@@ -30,16 +48,24 @@ export default async function AboutPage() {
           {
             "@type": "ProfilePage",
             url: absoluteUrl("/about"),
-            name: `About ${SITE.name}`,
+            name: `About ${SITE.name} — ${SITE.headline}`,
             mainEntity: { "@id": SCHEMA_IDS.person },
+            isPartOf: { "@id": SCHEMA_IDS.website },
           },
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "About", path: "/about" },
           ]),
+          faqSchema(ABOUT_FAQS),
         ]}
       />
-      <PageHeader label="About" meta={SITE.location} title="Engineer by degree," italic="builder by habit." />
+      <PageHeader
+        label="About"
+        meta={SITE.location}
+        kicker={`About ${SITE.name} — ${SITE.headline}`}
+        title="Engineer by degree,"
+        italic="builder by habit."
+      />
 
       <section className="container-site grid gap-12 pb-24 md:grid-cols-12 md:pb-36">
         <div className="md:col-span-5">
@@ -96,8 +122,41 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      <section aria-labelledby="at-a-glance" className="container-site pb-24 md:pb-36">
+        <div className="grid gap-8 border-t border-line pt-4 md:grid-cols-12">
+          <h2 id="at-a-glance" className="label-mono text-dim md:col-span-4">
+            (01) — At a glance
+          </h2>
+          <dl className="md:col-span-8">
+            {facts.map((f, i) => (
+              <Reveal
+                key={f.label}
+                delay={(i % 4) * 0.05}
+                className="grid gap-1 border-b border-line py-4 sm:grid-cols-[10rem_1fr] sm:gap-6"
+              >
+                <dt className="label-mono pt-1 text-dim">{f.label}</dt>
+                <dd className="text-lg leading-snug">{f.value}</dd>
+              </Reveal>
+            ))}
+            <Reveal className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+              <dt className="label-mono pt-1 text-dim">Find me on</dt>
+              <dd className="flex flex-wrap gap-x-5 gap-y-1 text-lg">
+                {SITE.socials.map((s) => (
+                  <a key={s.href} href={s.href} target="_blank" rel="me noopener noreferrer" className="link-line">
+                    {s.label} ↗
+                  </a>
+                ))}
+                <a href={`mailto:${SITE.email}`} className="link-line break-all">
+                  {SITE.email}
+                </a>
+              </dd>
+            </Reveal>
+          </dl>
+        </div>
+      </section>
+
       <section className="container-site pb-24 md:pb-36">
-        <p className="label-mono border-t border-line pt-4 text-dim">(01) — How I work</p>
+        <p className="label-mono border-t border-line pt-4 text-dim">(02) — How I work</p>
         <div className="grid md:grid-cols-3">
           {PRINCIPLES.map((p, i) => (
             <Reveal
@@ -114,7 +173,7 @@ export default async function AboutPage() {
       </section>
 
       <section className="container-site pb-24 md:pb-36">
-        <p className="label-mono text-dim">(02) — The path so far</p>
+        <p className="label-mono text-dim">(03) — The path so far</p>
         <h2 className="mb-10 mt-4 font-serif text-[clamp(2.8rem,5.5vw,5.5rem)] leading-[0.92] tracking-[-0.02em] md:mb-14">
           <RevealText text="Four years," /> <RevealText text="one direction." className="italic" delay={0.1} />
         </h2>
@@ -123,7 +182,7 @@ export default async function AboutPage() {
 
       <section className="container-site pb-24 md:pb-32">
         <div className="grid gap-6 border-t border-line pt-8 md:grid-cols-12">
-          <p className="label-mono text-dim md:col-span-4">(03) — Off the clock</p>
+          <p className="label-mono text-dim md:col-span-4">(04) — Off the clock</p>
           <Reveal as="p" className="font-serif text-[clamp(1.9rem,3.6vw,3.4rem)] leading-tight md:col-span-8">
             {INTERESTS.map((interest, i) => (
               <span key={interest}>
@@ -143,6 +202,15 @@ export default async function AboutPage() {
           <footer className="label-mono mt-8 text-dim">— {SITE.name}</footer>
         </blockquote>
       </section>
+
+      {/* About-me FAQ — also published as FAQPage structured data for answer engines */}
+      <Faq
+        id="about-faq"
+        items={ABOUT_FAQS}
+        number="05"
+        title={["About", "Sachin."]}
+        intro="Quick answers about who I am, what I build and how to reach me."
+      />
     </>
   );
 }

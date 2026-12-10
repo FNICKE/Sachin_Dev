@@ -15,8 +15,15 @@ const AI_CRAWLERS = [
   "PerplexityBot",
   "Perplexity-User",
   "Google-Extended",
+  "Applebot",
   "Applebot-Extended",
   "Bingbot",
+  "DuckAssistBot",
+  "MistralAI-User",
+  "Meta-ExternalAgent",
+  "Amazonbot",
+  // Common Crawl — the open web dataset most language models learn from.
+  "CCBot",
 ];
 
 export default function robots() {

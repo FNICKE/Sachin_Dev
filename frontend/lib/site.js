@@ -3,7 +3,13 @@
 
 export const SITE = {
   name: 'Sachin Rathod',
-  role: 'Freelance Fullstack Developer',
+  // Short role for tight spots (hero label, preview card). `headline` is the full
+  // professional title used in page titles, headings and structured data.
+  role: 'Full Stack Developer',
+  headline: 'Full Stack Developer & Software Engineer',
+  // Every title people search for — used as jobTitle in the Person schema and in llms.txt.
+  jobTitles: ['Full Stack Developer', 'Software Engineer', 'Web Developer', 'Mobile App Developer'],
+  education: 'B.E. in Computer Engineering, Saraswati College of Engineering, Mumbai (2022–2026)',
   availability: 'Available for freelance',
   location: 'Mumbai, India',
   shortLocation: 'Mumbai, IN',
@@ -18,7 +24,7 @@ export const SITE = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sachin-rathod-469168310' },
   ],
   description:
-    'Sachin Rathod is a freelance fullstack developer in Mumbai who builds websites, web apps and mobile apps — from the database to the interface — with Next.js, React, Node.js, MySQL and Flutter.',
+    'Sachin Rathod is a full stack developer and software engineer in Mumbai, India, who builds websites, web apps and mobile apps — from the database to the interface — with Next.js, React, Node.js, MySQL and Flutter.',
 };
 
 export const NAV = [
@@ -34,7 +40,7 @@ export const NAV = [
 export const STARTED_BUILDING = 2023;
 
 export const INTRO =
-  "I'm a freelance fullstack developer who takes ideas from first sketch to launch — _websites,_ web apps and _mobile apps_ — with clean interfaces, APIs that hold up under real use, and products people actually open.";
+  "I'm a full stack developer and software engineer who takes ideas from first sketch to launch — _websites,_ web apps and _mobile apps_ — with clean interfaces, APIs that hold up under real use, and products people actually open.";
 
 // Freelance services. `categories` pulls matching tools from the skills API;
 // `tools` are always shown (used when the API has no skills in that category).
@@ -93,7 +99,7 @@ export const whatsappLink = (text = WHATSAPP_GREETING) =>
 
 export const STORY = [
   "I'm Sachin Rathod, a Computer Engineer from Saraswati College of Engineering, Mumbai. Four years of engineering weren't only lectures — they were late-night debugging sessions, weekend projects and a curiosity that turned a student into a developer.",
-  'Today I work as a freelance fullstack developer, building websites, web apps and mobile apps for clients. Front ends in Next.js and React, back ends in Node.js and Express, data in MySQL, and cross-platform apps in Flutter — one person who understands how all the parts fit together.',
+  'Today I work as a full stack developer and software engineer, building websites, web apps and mobile apps for clients as a freelancer. Front ends in Next.js and React, back ends in Node.js and Express, data in MySQL, and cross-platform apps in Flutter — one person who understands how all the parts fit together.',
   "Freelancing since 2024 has meant shipping real client work: online stores, business sites and dashboards that people use every day. Right now I'm going deeper on TypeScript, cloud deployments and AI-integrated apps — the learning doesn't stop.",
 ];
 
@@ -121,7 +127,7 @@ export const TIMELINE = [
   {
     year: '2023',
     title: 'First web project',
-    text: 'Built my first fullstack app — a task manager on Node.js and MySQL. The bug-fixing never stopped.',
+    text: 'Built my first full stack app — a task manager on Node.js and MySQL. The bug-fixing never stopped.',
   },
   {
     year: '2024',
@@ -148,7 +154,7 @@ export const CATEGORY_LABELS = {
   web: 'Web',
   mobile: 'Mobile',
   api: 'API',
-  fullstack: 'Fullstack',
+  fullstack: 'Full Stack',
   other: 'Other',
 };
 

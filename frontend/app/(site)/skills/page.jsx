@@ -8,9 +8,9 @@ import { pageMetadata } from "@/lib/seo";
 const pad = (n) => String(n).padStart(2, "0");
 
 export const metadata = pageMetadata({
-  title: "Tech Stack: Next.js, React, Node.js & Flutter",
+  title: "Full Stack Developer Skills & Tech Stack",
   description:
-    "The languages, frameworks and tools Sachin Rathod uses to build websites, web apps and mobile apps — from React and Next.js to Node.js, MySQL and Flutter.",
+    "Skills and tech stack of Sachin Rathod, full stack developer and software engineer: React, Next.js, Node.js, Express, MySQL, MongoDB, Flutter and more.",
   path: "/skills",
 });
 
@@ -22,10 +22,11 @@ export default async function SkillsPage() {
     <>
       <PageHeader
         label="Toolbox"
+        kicker="Full stack developer skills & tech stack"
         title="Tools I"
         italic="reach for"
         count={skills.length}
-        intro="The languages, frameworks and services I use to take a product from idea to production — grouped by where they sit in the stack."
+        intro="The languages, frameworks and services I use as a full stack developer to take a product from idea to production — grouped by where they sit in the stack."
       />
 
       {skills.length > 0 && (

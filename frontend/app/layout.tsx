@@ -4,7 +4,7 @@ import { Instrument_Serif, Instrument_Sans, JetBrains_Mono, Inter, Outfit } from
 import { AuthProvider } from "@/context/AuthContext";
 import ThemeProvider from "@/components/site/ThemeProvider";
 import { SITE } from "@/lib/site";
-import { DEFAULT_OG_IMAGE, HOME_DESCRIPTION, HOME_TITLE, SITE_URL } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, HOME_DESCRIPTION, HOME_TITLE, KEYWORDS, SITE_URL } from "@/lib/seo";
 
 // Public site fonts
 const serif = Instrument_Serif({
@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     template: `%s — ${SITE.name}`,
   },
   description: HOME_DESCRIPTION,
+  keywords: KEYWORDS,
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: `${SITE_URL}/about` }],
   creator: SITE.name,

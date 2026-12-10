@@ -50,3 +50,35 @@ export const FAQS = [
     link: { href: '/contact', label: 'Get in touch' },
   },
 ];
+
+// Questions about the person, shown on /about and published as FAQPage data.
+// Written in the third person with the full name, so search engines and AI assistants
+// can quote an answer on its own ("Who is Sachin Rathod?").
+const github = SITE.socials.find((s) => s.label === 'GitHub');
+
+export const ABOUT_FAQS = [
+  {
+    question: `Who is ${SITE.name}?`,
+    answer: `${SITE.name} is a full stack developer and software engineer based in ${SITE.location}. Sachin builds websites, web apps and Flutter mobile apps end to end — front end, back end and database — with Next.js, React, Node.js, Express and MySQL, and has worked with clients as a freelancer since 2024.`,
+  },
+  {
+    question: `Where can I see ${SITE.name}'s portfolio?`,
+    answer: `The portfolio is on the Work page of this site: client websites, online stores, dashboards and mobile apps, most with live links and the tech stack behind each one.${github ? ` Code and side projects are on GitHub at ${github.href}.` : ''}`,
+    link: { href: '/projects', label: 'See the portfolio' },
+  },
+  {
+    question: `What technologies does ${SITE.name} work with?`,
+    answer:
+      'Front end: Next.js, React, JavaScript, TypeScript and Tailwind CSS. Back end: Node.js and Express.js REST APIs. Databases: MySQL, PostgreSQL and MongoDB. Mobile: Flutter for Android and iOS. Workflow: Git, GitHub and cloud deployments.',
+    link: { href: '/skills', label: 'See the full stack' },
+  },
+  {
+    question: `What is ${SITE.name}'s education?`,
+    answer: `${SITE.name} holds a Bachelor of Engineering (B.E.) in Computer Engineering from Saraswati College of Engineering, Mumbai, studied from 2022 to 2026.`,
+  },
+  {
+    question: `Is ${SITE.name} available for hire?`,
+    answer: `Yes. ${SITE.name} is available for freelance work — websites, web apps and mobile apps — for clients in Mumbai, across India and abroad. Reach out on WhatsApp at ${SITE.phone} or by email at ${SITE.email}.`,
+    link: { href: '/contact', label: 'Get in touch' },
+  },
+];

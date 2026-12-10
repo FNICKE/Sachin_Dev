@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
     title: `${project.title}: ${type} Project`,
     description:
       project.shortDesc ||
-      `${project.title} — a ${type.toLowerCase()} project by ${SITE.name}, freelance fullstack developer in Mumbai${stack ? `, built with ${stack}` : ""}.`,
+      `${project.title} — a ${type.toLowerCase()} project by ${SITE.name}, full stack developer and software engineer in Mumbai${stack ? `, built with ${stack}` : ""}.`,
     path: `/projects/${project.slug}`,
     images: project.image ? [{ url: project.image, alt: project.title }] : undefined,
   });

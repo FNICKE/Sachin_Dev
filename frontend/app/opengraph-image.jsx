@@ -32,7 +32,7 @@ export default async function Image() {
             <div style={{ display: "flex", fontSize: 132, lineHeight: 0.95, letterSpacing: -5, paddingLeft: 60 }}>
               Rathod<span style={{ color: BRAND }}>.</span>
             </div>
-            <div style={{ display: "flex", marginTop: 30, fontSize: 34, color: INK }}>Websites · Web apps · Mobile apps</div>
+            <div style={{ display: "flex", marginTop: 30, fontSize: 34, color: INK }}>Software Engineer · Web & Mobile Apps</div>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", fontSize: 22, color: DIM }}>

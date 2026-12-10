@@ -84,7 +84,7 @@ export default function Hero({ projectCount = 0, liveCount = 0, years = 0, stack
               {/* The animated letters below are split into single characters, so this gives
                   screen readers and search engines the heading as one clean phrase. */}
               <span className="sr-only">
-                {SITE.name} — {SITE.role} in {SITE.location.split(",")[0]}
+                {SITE.name} — {SITE.headline} in {SITE.location.split(",")[0]}
               </span>{" "}
               <span aria-hidden className="block whitespace-nowrap">
                 <Letters text="Sachin" delay={0.15} />
@@ -131,7 +131,7 @@ export default function Hero({ projectCount = 0, liveCount = 0, years = 0, stack
                   >
                     <Image
                       src={portrait}
-                      alt={`${SITE.name}, freelance fullstack developer`}
+                      alt={`${SITE.name}, full stack developer and software engineer in Mumbai`}
                       fill
                       priority
                       placeholder="blur"
@@ -168,7 +168,7 @@ export default function Hero({ projectCount = 0, liveCount = 0, years = 0, stack
               {...fadeUp(1.0, reduce)}
               className="max-w-[38ch] text-[clamp(1.1rem,1.4vw,1.35rem)] leading-snug text-ink/85"
             >
-              I&apos;m a freelance fullstack developer in Mumbai. I build{" "}
+              I&apos;m a full stack developer and software engineer in Mumbai. I build{" "}
               <span className="text-ink">websites</span>, <span className="text-ink">web apps</span> and{" "}
               <span className="text-ink">mobile apps</span> — from the database to the last pixel.
             </motion.p>

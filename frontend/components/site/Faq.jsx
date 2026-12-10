@@ -3,20 +3,24 @@ import { Reveal, RevealText } from "./Reveal";
 
 // Home-page FAQ. Native <details> so it works without JavaScript and every
 // answer is in the HTML that search engines and AI crawlers read.
-export default function Faq({ items, number }) {
+export default function Faq({
+  items,
+  number,
+  id = "faq",
+  title = ["Questions,", "answered."],
+  intro = "Price, timelines and how working together goes — the things clients usually ask first.",
+}) {
   if (!items?.length) return null;
   return (
-    <section id="faq" className="container-site scroll-mt-24 pb-24 md:pb-36">
+    <section id={id} className="container-site scroll-mt-24 pb-24 md:pb-36">
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4">
           <div className="md:sticky md:top-32">
             <p className="label-mono text-dim">({number}) — FAQ</p>
             <h2 className="mt-4 font-serif text-[clamp(2.8rem,5.2vw,5.2rem)] leading-[0.92] tracking-[-0.02em]">
-              <RevealText text="Questions," /> <RevealText text="answered." className="italic" delay={0.1} />
+              <RevealText text={title[0]} /> <RevealText text={title[1]} className="italic" delay={0.1} />
             </h2>
-            <p className="mt-6 max-w-sm leading-relaxed text-ink/75">
-              Price, timelines and how working together goes — the things clients usually ask first.
-            </p>
+            {intro ? <p className="mt-6 max-w-sm leading-relaxed text-ink/75">{intro}</p> : null}
           </div>
         </div>
 

@@ -17,9 +17,9 @@ const ICONS = {
 };
 
 export const metadata = pageMetadata({
-  title: "Hire a Freelance Web Developer in Mumbai",
+  title: "Hire a Full Stack Developer in Mumbai",
   description:
-    "Hire a freelance fullstack developer in Mumbai for your website, web app or mobile app. Reach Sachin Rathod on WhatsApp, email or phone — replies within a day.",
+    "Hire Sachin Rathod, a freelance full stack developer and software engineer in Mumbai, for your website, web app or mobile app. Replies within a day.",
   path: "/contact",
 });
 
@@ -62,6 +62,7 @@ export default function ContactPage() {
       <PageHeader
         label="Contact"
         meta={SITE.availability}
+        kicker="Hire a full stack developer"
         title="Let's"
         italic="talk."
         intro="Need a website, a web app or a mobile app? Reach me however suits you — WhatsApp, email, a call, or the form. I usually reply within a day."
@@ -131,7 +132,7 @@ export default function ContactPage() {
                   <a
                     href={s.href}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
                     className="group flex items-center justify-between py-3 text-xl"
                   >
                     {s.label}
