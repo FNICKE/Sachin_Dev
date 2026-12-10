@@ -14,7 +14,11 @@ export default function PageHeader({ label, meta, kicker, title, italic, count, 
       <h1 className="mt-8 font-serif text-[clamp(3.4rem,11.5vw,12rem)] font-normal leading-[0.86] tracking-[-0.03em] md:mt-12">
         {kicker ? (
           <>
-            <span className="label-mono mb-5 block text-brand md:mb-7">{kicker}</span>{" "}
+            <span className="label-mono mb-5 block text-brand md:mb-7">
+              {kicker}
+              {/* Screen readers and crawlers read the h1 as "Kicker: Title" */}
+              <span className="sr-only">:</span>
+            </span>{" "}
           </>
         ) : null}
         <RevealText text={title} immediate />

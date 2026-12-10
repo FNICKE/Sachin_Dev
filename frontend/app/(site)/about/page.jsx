@@ -62,7 +62,8 @@ export default async function AboutPage() {
       <PageHeader
         label="About"
         meta={SITE.location}
-        kicker={`About ${SITE.name} — ${SITE.headline}`}
+        // Ends on "Developer", not "Engineer", so it doesn't run into "Engineer by degree".
+        kicker={`About ${SITE.name} — Software Engineer & Full Stack Developer`}
         title="Engineer by degree,"
         italic="builder by habit."
       />
